@@ -1,1 +1,1 @@
-window.APP_CONFIG = { API_URL: '', APP_NAME: '오늘의 카페' };
+window.APP_CONFIG = { API_URL: '', APP_NAME: '투썸 단체 주문 모으기' };

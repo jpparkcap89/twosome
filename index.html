@@ -1,9 +1,93 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오늘의 카페</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="notice" id="mode"></div><header><a class="brand" href="index.html">◒ 오늘의 카페<small> A LITTLE COFFEE, A LOVELY DAY</small></a><a href="?admin=1" class="admin-link">주문 관리 ↗</a></header>
-<main id="shop"><section class="hero"><div><span class="eyebrow">OUR DAILY COFFEE MOMENT</span><h1>잠깐의 여유,<br>함께하는 한 잔.</h1><p>취향대로 고르세요.<br>오늘의 주문은 한곳에 모아 드릴게요.</p><span class="pill">메뉴 선택 → 이름 입력 → 주문 접수</span></div><div class="hero-art" aria-hidden="true"><div class="steam">∿ ∿ ∿</div><div class="cup">오늘의<br><b>café</b></div><div class="saucer"></div><span>made for your moment</span></div></section>
-<section class="menu-head"><div><span class="eyebrow">THE MENU</span><h2>어떤 메뉴가 좋으세요?</h2></div><label class="search">메뉴 검색<input id="search" type="search" placeholder="메뉴 이름을 찾아보세요"></label></section><nav id="categories" aria-label="메뉴 분류"></nav><div id="menus" class="grid"></div><p class="footnote">모임용 주문 취합 서비스 · 결제 및 매장 자동 주문 기능은 제공하지 않습니다.<br>메뉴·가격·선택 옵션은 초안 데이터이며 실제 매장과 다를 수 있습니다.</p></main>
-<main id="admin" hidden><section class="admin-hero"><span class="eyebrow">ORDER DESK</span><h1>함께 주문한 메뉴,<br>한눈에 확인하세요.</h1><p>주문을 선택하고 매장 전달용과 수령 확인용 문서를 출력하세요.</p></section><section class="panel"><div class="toolbar"><label>주문 날짜<input id="orderDate" type="date"></label><label>주문명<input id="batchName" value="오늘의 카페 단체 주문" maxlength="80"></label><label id="authLabel" hidden>관리자 비밀번호<input id="adminToken" type="password" autocomplete="current-password"></label><button id="refresh">주문 불러오기</button><button id="seed" class="secondary">예시 주문 추가</button></div><p id="adminHint" class="muted"></p></section><div id="stats" class="stats"></div><section class="panel"><div class="toolbar"><label><input type="checkbox" id="selectAll" checked> 전체 선택</label><button id="storeReport">매장 전달용 PDF</button><button id="pickupReport" class="secondary">메뉴별 수령자 확인용 PDF</button></div><div id="orders"></div></section></main>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>투썸 단체 주문 모으기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
+<div class="notice" id="mode"></div>
+<header>
+  <a class="brand" href="./"><span class="mark">☕</span><span><b id="appName">투썸 단체 주문 모으기</b><small>교직원 커피 주문 취합</small></span></a>
+  <a href="?admin=1" class="admin-link">🧾 주문 관리</a>
+</header>
+
+<main id="shop">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">✨ 교직원 단체 주문</span>
+      <h1>먹고 싶은 메뉴를 고르면,<br><span class="grad">주문은 한 번에 모아요.</span></h1>
+      <p>메뉴와 옵션을 담고 <strong>이름만 적어 접수</strong>하세요.<br>담당자가 모아서 매장에 한 번에 주문합니다.</p>
+      <div class="steps"><span>① 메뉴 선택</span><span>② 옵션·수량</span><span>③ 이름 입력 후 접수</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true" id="heroArt"></div>
+  </section>
+
+  <section class="menu-head">
+    <div><span class="kicker">THE MENU</span><h2>🧭 어떤 메뉴가 좋으세요?</h2></div>
+    <label class="search"><span>메뉴 검색</span><input id="search" type="search" placeholder="예: 라떼, 케이크"></label>
+  </section>
+  <nav id="categories" aria-label="메뉴 분류"></nav>
+  <div id="menus" class="grid"></div>
+  <p class="footnote">투썸플레이스 공식 서비스가 아닌 교직원 주문 취합용 페이지입니다. 결제와 매장 주문은 담당자가 따로 진행합니다.<br>메뉴·가격은 참고용이며 실제 매장과 다를 수 있습니다.</p>
+</main>
+
+<main id="admin" hidden>
+  <section class="admin-hero">
+    <span class="eyebrow">🧾 ORDER DESK</span>
+    <h1>모인 주문을<br><span class="grad">한눈에 확인하세요.</span></h1>
+    <p>날짜별 주문을 불러와 <strong>매장 전달용</strong>과 <strong>수령 확인용</strong> 문서로 출력합니다.</p>
+  </section>
+  <section class="panel">
+    <div class="toolbar">
+      <label>주문 날짜<input id="orderDate" type="date"></label>
+      <label>주문명<input id="batchName" value="교직원 단체 주문" maxlength="80"></label>
+      <label id="authLabel" hidden>관리자 비밀번호<input id="adminToken" type="password" autocomplete="current-password"></label>
+      <button id="refresh">주문 불러오기</button>
+      <button id="seed" class="secondary">예시 주문 추가</button>
+    </div>
+    <p id="adminHint" class="muted"></p>
+  </section>
+  <div id="stats" class="stats"></div>
+  <nav class="tabs" id="adminTabs" aria-label="관리자 메뉴">
+    <button data-tab="summary" class="active">📊 메뉴별 집계</button>
+    <button data-tab="people">🧾 주문자별 현황</button>
+    <button data-tab="print">🖨️ 출력·공유</button>
+  </nav>
+  <section class="panel tab" id="tab-summary">
+    <div class="row"><h3>📊 메뉴별 집계 <small class="muted">취소 제외 · 선택한 주문 기준</small></h3><button id="copySummary" class="secondary">매장 주문용 텍스트 복사</button></div>
+    <div id="summary"></div>
+  </section>
+  <section class="panel tab" id="tab-people" hidden>
+    <div class="toolbar">
+      <label class="check-all"><input type="checkbox" id="selectAll" checked> 전체 선택</label>
+      <label>상태 보기<select id="statusFilter"><option value="">전체</option><option>접수</option><option>준비 중</option><option>완료</option><option>취소</option></select></label>
+      <label>이름 검색<input id="nameFilter" type="search" placeholder="이름"></label>
+    </div>
+    <div id="orders"></div>
+  </section>
+  <section class="panel tab" id="tab-print" hidden>
+    <h3>🖨️ 출력·공유</h3>
+    <p class="muted">선택한 주문으로 문서를 만듭니다. 미리보기 창에서 <strong>인쇄 / PDF로 저장</strong>을 누르세요.</p>
+    <div class="toolbar">
+      <button id="storeReport">매장 전달용 PDF</button>
+      <button id="pickupReport" class="secondary">메뉴별 수령자 확인용 PDF</button>
+      <button id="csvExport" class="secondary">CSV 내려받기</button>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 JP Park · 함께 마시는 한 잔을 더 쉽게</footer>
+
 <button id="cartBar" class="cart-bar" hidden><span id="cartCount"></span><b id="cartTotal"></b><span>장바구니 보기 →</span></button>
 <dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon" aria-label="닫기">✕</button></div><div id="modalBody"></div></dialog>
-<div id="loading" class="loading" hidden role="status"><svg viewBox="0 0 120 120" width="110" aria-hidden="true"><defs><clipPath id="cupClip"><path d="M25 30H85L80 95H30Z"/></clipPath></defs><rect class="coffee-fill" x="20" y="30" width="70" height="70" fill="#b79b69" clip-path="url(#cupClip)"/><path d="M25 30H85L80 95H30Z M85 40Q115 40 85 70" fill="none" stroke="#254f43" stroke-width="5"/></svg><p id="loadingText"></p></div><div id="toast" role="status" hidden></div><script src="config.js"></script><script src="app.js"></script></body></html>
+<div id="loading" class="loading" hidden role="status"><div class="spinner" aria-hidden="true">☕</div><p id="loadingText"></p></div>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
