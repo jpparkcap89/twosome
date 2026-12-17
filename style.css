@@ -202,3 +202,44 @@ body.closed .grid{opacity:.55;filter:grayscale(.35)}
 .closed-state{font-size:14px;font-weight:650;color:#0f7a63}
 .closed-state.is-closed{color:#c0264a}
 @media(max-width:520px){.closed-banner h2{font-size:22px}}
+/* 관리자 도구 줄 정리: 같은 높이·아래선 맞춤 */
+.toolbar{align-items:flex-end;gap:10px 12px}
+.toolbar label{display:flex;flex-direction:column;gap:5px;margin:0}
+.toolbar input:not([type=checkbox]),.toolbar select{height:44px;padding:0 14px;min-width:0}
+.toolbar select{min-width:120px}
+.toolbar button{height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.toolbar .check-all{flex-direction:row;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid rgba(36,50,74,.12);border-radius:var(--r-sm);background:rgba(255,255,255,.9);font-size:14px;cursor:pointer;align-self:flex-end}
+#nameFilter{width:180px}
+#addOrder{margin-left:auto}
+#tab-people .toolbar{padding-bottom:16px;margin-bottom:4px;border-bottom:1px solid var(--hairline)}
+@media(max-width:520px){#nameFilter{width:100%}#addOrder{margin-left:0;flex:1 1 100%}.toolbar .check-all{flex:0 0 auto}}
+/* 주문자별 현황: 한 줄 보기 */
+#orders .order-head,#orders .order-row{display:grid;grid-template-columns:22px minmax(110px,150px) 1fr 52px 82px 104px 84px;gap:10px;align-items:center}
+#orders .order-head{font-size:12px;font-weight:700;color:var(--muted);padding:8px 6px 6px;border-bottom:1px solid rgba(36,50,74,.12)}
+#orders .order-row{padding:7px 6px;border-bottom:1px solid var(--hairline);font-size:14px}
+#orders .order-row:hover{background:rgba(59,99,246,.04)}
+#orders .order-row.st-cancel{opacity:.5}
+#orders .order-row.st-cancel .o-items{text-decoration:line-through}
+.o-who{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.o-who b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.o-who small{font-size:11.5px;color:var(--muted)}
+.o-items{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
+.o-items span{background:#f4f7ff;border-radius:8px;padding:2px 8px;font-size:13px;line-height:1.5}
+.o-items em{font-style:normal;color:var(--muted);font-size:12px}
+.o-time{color:var(--muted);font-size:12.5px}
+.o-total{text-align:right;font-size:14px}
+#orders .order-row select{height:34px;padding:0 8px;font-size:13px;width:100%}
+.o-act{display:flex;gap:6px;justify-content:flex-end}
+.o-act button.sm{width:36px;height:34px;padding:0;font-size:15px}
+@media(max-width:760px){
+  #orders .order-head{display:none}
+  #orders .order-row{grid-template-columns:22px 1fr auto;grid-template-areas:"c who total" "c items items" "c time act";row-gap:6px;padding:10px 4px}
+  #orders .order-row>input{grid-area:c;align-self:start;margin-top:3px}
+  .o-who{grid-area:who;flex-direction:row;align-items:baseline;gap:6px}
+  .o-items{grid-area:items}
+  .o-time{grid-area:time}
+  .o-total{grid-area:total}
+  #orders .order-row select{grid-area:act;width:96px;justify-self:end;margin-right:84px}
+  .o-act{grid-area:act}
+}
+@media(max-width:760px){.o-who{flex-wrap:wrap;column-gap:6px}.o-who b{overflow:visible;text-overflow:clip}.o-who small{white-space:nowrap}}
