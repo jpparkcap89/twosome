@@ -36,17 +36,17 @@
 
   function render() {
     const total = draft.items.reduce((s, i) => s + unitPrice(menuById(i.id), i) * i.qty, 0);
-    modal(draft.orderId ? `주문 편집 · ${draft.orderId}` : '주문 추가', `
+    modal(draft.mode === 'self' ? `내 주문 수정 · ${draft.orderId}` : draft.orderId ? `주문 편집 · ${draft.orderId}` : '주문 추가', `
       <form id="editForm">
         <div class="field"><label for="editName">주문자 이름</label><input id="editName" maxlength="30" required value="${esc(draft.nickname)}" placeholder="이름 또는 닉네임"></div>
-        ${draft.orderId ? '' : `<p class="muted">${esc($('#orderDate').value)} 날짜의 주문으로 추가됩니다.</p>`}
+        ${draft.mode === 'self' ? `<div class="field"><label for="editPin">PIN 4자리 <small class="muted">(이름을 바꿀 때만 입력 · 새 이름과 함께 쓸 PIN)</small></label><input id="editPin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></div>${typeof STOCK_NOTE !== 'undefined' && draft.items.some(i => isDrink(menuById(i.id))) ? `<p class="stock-note">🧃 ${STOCK_NOTE}</p>` : ''}` : draft.orderId ? '' : `<p class="muted">${esc($('#orderDate').value)} 날짜의 주문으로 추가됩니다.</p>`}
         <div id="editLines">${draft.items.map(lineHTML).join('')}</div>
         <button type="button" class="secondary wide" id="addLine">➕ 품목 추가</button>
         <div class="row total"><b>합계</b><b>${money(total)}</b></div>
-        <button class="wide">${draft.orderId ? '수정 저장' : '주문 추가'}</button>
+        <button class="wide" id="editSave">${draft.orderId ? '수정 저장' : '주문 추가'}</button>
       </form>`);
     $('#editName').oninput = e => (draft.nickname = e.target.value);
-    $('#addLine').onclick = () => { draft.items.push(defaults(menus[0])); render(); };
+    $('#addLine').onclick = () => { const pin = $('#editPin')?.value || ''; draft.items.push(defaults(menus[0])); render(); if ($('#editPin')) $('#editPin').value = pin; };
     $('#editLines').onchange = onChange;
     $('#editLines').onclick = e => {
       const b = e.target.closest('[data-drop]');
@@ -65,16 +65,16 @@
     if (f === '샷 추가') i.shots = +v;
     if (f === '디카페인') i.decaf = v === '1';
     if (f === '수량') i.qty = Math.min(99, Math.max(1, Math.floor(+v) || 1));
-    const name = draft.nickname; render(); draft.nickname = name;
+    const name = draft.nickname, pin = $('#editPin')?.value || ''; render(); draft.nickname = name; if ($('#editPin')) $('#editPin').value = pin;
   }
 
-  function openEditor(order) {
+  function openEditor(order, opts = {}) {
     if (!menus.length) return toast('메뉴를 불러오지 못해 편집할 수 없어요.');
     if (order) {
       const missing = order.items.filter(i => !menuById(i.id));
       if (missing.length) return toast(`판매 중지된 메뉴(${missing.map(i => i.name).join(', ')})가 있어 편집할 수 없어요.`);
-      draft = { orderId: order.orderId, nickname: order.nickname, items: order.items.map(i => normalize(i, menuById(i.id))) };
-    } else draft = { orderId: '', nickname: '', items: [defaults(menus[0])] };
+      draft = { orderId: order.orderId, nickname: order.nickname, origName: order.nickname, mode: opts.mode || 'admin', editKey: opts.editKey || '', onDone: opts.onDone, items: order.items.map(i => normalize(i, menuById(i.id))) };
+    } else draft = { orderId: '', nickname: '', mode: 'admin', items: [defaults(menus[0])] };
     render();
   }
 
@@ -86,6 +86,7 @@
     e.preventDefault();
     const nickname = $('#editName').value.trim();
     if (!nickname) return toast('주문자 이름을 입력해 주세요.');
+    if (draft.mode === 'self') return saveSelf(nickname);
     if (!demo && !$('#adminToken').value) return toast('관리자 비밀번호를 먼저 입력해 주세요.');
     const date = $('#orderDate').value;
     busy(true, '주문을 저장하고 있어요...');
@@ -105,6 +106,26 @@
     } catch (err) { toast(err.message); } finally { busy(false); }
   }
 
+  async function saveSelf(nickname) {
+    const pin = ($('#editPin')?.value || '').trim();
+    if (nickname !== draft.origName && !/^\d{4}$/.test(pin)) return toast('이름을 바꾸려면 PIN 4자리를 함께 입력해 주세요.');
+    busy(true, '주문을 수정하고 있어요...');
+    try {
+      if (demo) {
+        const rows = readLocal(), r = rows.find(x => x.orderId === draft.orderId && x.editKey === draft.editKey);
+        if (!r) throw Error('주문 정보를 확인할 수 없습니다.');
+        if (r.status !== '접수') throw Error('담당자가 이미 준비를 시작해 수정할 수 없습니다. 담당자에게 문의하세요.');
+        const items = fullItems(draft.items);
+        Object.assign(r, { nickname, items, total: items.reduce((s, i) => s + i.unit * i.qty, 0) }, nickname !== draft.origName ? { pin } : {});
+        saveLocal(rows);
+      } else {
+        await request({ action: 'myUpdate', orderId: draft.orderId, editKey: draft.editKey, nickname, pin, items: draft.items.map(({ id, temp, size, shots, decaf, qty }) => ({ id, temp, size, shots, decaf, qty })) });
+      }
+      const done = draft.onDone; $('#modal').close(); toast('주문을 수정했어요.'); if (done) done();
+    } catch (err) { toast(err.message); } finally { busy(false); }
+  }
+  window.openOrderEditor = openEditor;
+
   async function remove(order) {
     if (!confirm(`${order.nickname} 님의 주문(${order.orderId})을 삭제할까요?\n삭제하면 되돌릴 수 없습니다. 기록을 남기려면 상태를 '취소'로 바꾸세요.`)) return;
     if (!demo && !$('#adminToken').value) return toast('관리자 비밀번호를 먼저 입력해 주세요.');
@@ -117,7 +138,7 @@
     } catch (err) { toast(err.message); } finally { busy(false); }
   }
 
-  $('#addOrder').onclick = () => openEditor(null);
+  if ($('#addOrder')) $('#addOrder').onclick = () => openEditor(null);
   $('#orders').addEventListener('click', e => {
     const ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
     if (ed) openEditor(orders.find(o => o.orderId === ed.dataset.edit));
