@@ -34,7 +34,7 @@ CAP89 디자인 스킬(cap89 스타일)을 기준으로 합니다: 파스텔 그
 ## Google Sheets / Apps Script 연결
 
 1. Google Sheets에서 `Menu`, `Orders` 탭을 준비합니다. 기존 데이터를 삭제하지 마세요.
-2. Apps Script 편집기에 `Code.gs`를 추가합니다. 프로젝트 설정의 스크립트 속성에 `SPREADSHEET_ID`를 시트 ID로, `ADMIN_TOKEN`을 16자 이상의 무작위 비밀번호로 설정합니다. 비밀번호는 저장소나 config.js에 넣지 않습니다.
+2. Apps Script 편집기에 `Code.gs`를 추가합니다. 시트에 연결된(바인딩) 스크립트면 `SPREADSHEET_ID`는 필요 없습니다. `setup()`을 처음 실행하면 관리자 비밀번호 `ADMIN_TOKEN`(20자 무작위)이 자동으로 만들어지며, 프로젝트 설정 > 스크립트 속성에서 확인·변경할 수 있습니다. 비밀번호는 저장소나 config.js에 넣지 않습니다.
 3. `setup()`을 실행합니다. 메뉴 시트 헤더는 `id,category,name,price,hot,ice,size,shot,decaf,active,image`(image는 선택, setup이 자동 추가), 주문 시트 헤더는 `orderId,time,nickname,items(JSON),total,status,requestId,requestHash`입니다. 기존 헤더가 다르면 중단합니다.
 4. `Menu.csv`의 데이터를 Menu 시트로 가져오세요. 첫 줄은 헤더입니다. TRUE/FALSE는 메뉴별 허용 옵션과 판매 여부입니다. 메뉴 ID는 운영 중 변경하지 않는 것을 권장합니다.
 5. Apps Script를 웹 앱으로 배포합니다. 실행 사용자는 소유자, 액세스 대상은 모든 사용자로 설정합니다. Google 계정에서 최초 실행 권한을 승인해야 합니다.
@@ -49,3 +49,8 @@ CAP89 디자인 스킬(cap89 스타일)을 기준으로 합니다: 파스텔 그
 ## 운영 범위
 
 소규모 모임용 초기 버전입니다. 주문자 이름은 수령 확인 목적으로 저장됩니다. 시트 공유를 공개하지 말고 필요가 끝난 주문의 보관 기간은 운영자가 정하세요. 공개 주문 API의 남용 방지, 사용자별 로그인, 결제, 주문 마감·회차 구분은 후속 확장 항목입니다. 같은 날짜의 여러 모임은 관리자가 출력 대상을 선택하여 구분합니다.
+
+## 현재 연결 상태
+
+- 웹 앱: Apps Script 프로젝트 '투썸 플레이스 주문'(시트 바인딩) 배포 버전 3, 실행 사용자 = 소유자, 액세스 = 모든 사용자
+- `config.js`의 `API_URL`에 웹 앱 주소 연결됨 → 실제 주문 모드
