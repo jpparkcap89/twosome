@@ -9,7 +9,6 @@
 </head>
 <body>
 <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
-<div class="notice" id="mode"></div>
 <header>
   <a class="brand" href="./"><span class="mark">☕</span><span><b id="appName">투썸 단체 주문 모으기</b><small>교직원 커피 주문 취합</small></span></a>
   <a href="?admin=1" class="admin-link">🧾 주문 관리</a>
@@ -66,6 +65,7 @@
       <label class="check-all"><input type="checkbox" id="selectAll" checked> 전체 선택</label>
       <label>상태 보기<select id="statusFilter"><option value="">전체</option><option>접수</option><option>준비 중</option><option>완료</option><option>취소</option></select></label>
       <label>이름 검색<input id="nameFilter" type="search" placeholder="이름"></label>
+      <button id="addOrder">➕ 주문 추가</button>
     </div>
     <div id="orders"></div>
   </section>
@@ -89,5 +89,6 @@
 <script src="config.js"></script>
 <script src="art.js"></script>
 <script src="app.js"></script>
+<script src="admin-edit.js"></script>
 </body>
 </html>

@@ -136,3 +136,12 @@ dialog::backdrop{background:rgba(36,50,74,.35);backdrop-filter:blur(4px)}
   .sum-opt{flex-direction:column;gap:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+button.sm{padding:6px 12px;font-size:13px}
+.danger.sm{border:1px solid rgba(229,72,107,.25)}
+.edit-line{border:1px solid var(--hairline);border-radius:var(--r-md);padding:12px;margin:10px 0;background:rgba(255,255,255,.8)}
+.edit-line .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.edit-line select,.edit-line input{width:100%}
+.edit-line label{font-size:12px;font-weight:650;color:var(--muted)}
+.edit-line .line-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+@media(max-width:520px){.edit-line .grid2{grid-template-columns:1fr}}
