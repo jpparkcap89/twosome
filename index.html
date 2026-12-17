@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>투썸 단체 주문 모으기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261217-6">
+<link rel="stylesheet" href="style.css?v=20261217-7">
 </head>
 <body>
 <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
@@ -15,6 +15,7 @@
 </header>
 
 <main id="shop">
+  <section id="closedBanner" class="closed-banner" hidden role="alert"><div class="closed-emoji" aria-hidden="true">🙇</div><h2>더 이상 주문을 받지 않습니다.<br>죄송합니다. ㅠㅠ</h2><p>오늘 주문은 마감되었어요. 이미 접수한 주문은 담당자가 준비합니다.</p></section>
   <section class="hero">
     <div>
       <span class="eyebrow" id="heroEyebrow">✨ 교직원 단체 주문</span>
@@ -49,6 +50,8 @@
       <label id="authLabel" hidden>관리자 비밀번호<input id="adminToken" type="password" autocomplete="current-password"></label>
       <button id="refresh">주문 불러오기</button>
       <button id="seed" class="secondary">예시 주문 추가</button>
+    </div>
+    <div class="close-row"><button id="closeToggle" hidden>🔒 오늘 주문 마감하기</button><span id="closedState" class="closed-state">주문 불러오기 후 마감 상태가 표시됩니다.</span>
     </div>
     <p id="adminHint" class="muted"></p>
   </section>
@@ -100,10 +103,10 @@
   <p id="loadingText"></p><small class="loading-sub">잠시만 기다려 주세요. 창을 닫거나 다시 누르지 마세요.</small>
 </div>
 <div id="toast" role="status" hidden></div>
-<script src="config.js?v=20261217-6"></script>
-<script src="art.js?v=20261217-6"></script>
-<script src="app.js?v=20261217-6"></script>
-<script src="admin-edit.js?v=20261217-6"></script>
-<script src="my-orders.js?v=20261217-6"></script>
+<script src="config.js?v=20261217-7"></script>
+<script src="art.js?v=20261217-7"></script>
+<script src="app.js?v=20261217-7"></script>
+<script src="admin-edit.js?v=20261217-7"></script>
+<script src="my-orders.js?v=20261217-7"></script>
 </body>
 </html>

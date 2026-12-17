@@ -29,13 +29,13 @@ function rememberMine(order) {
   }
 
   function card(o) {
-    const open = o.status === '접수';
+    const open = o.status === '접수' && !orderClosed;
     return `<div class="mine-card">
       <div class="row"><b>${esc(o.nickname)} <small class="muted">${esc(o.orderId)}</small></b><span class="badge s-${esc(o.status)}">${esc(o.status)}</span></div>
       <ul>${o.items.map(i => `<li>${esc(i.name)} · ${esc(optionText(i))} × ${i.qty}</li>`).join('')}</ul>
       <div class="row"><b>${money(o.total)}</b>${open
         ? `<span class="row-actions"><button class="secondary sm" data-medit="${esc(o.orderId)}">✏️ 수정</button><button class="danger sm" data-mcancel="${esc(o.orderId)}">주문 취소</button></span>`
-        : `<small class="muted">${o.status === '취소' ? '취소된 주문입니다.' : '담당자가 준비를 시작해 수정할 수 없어요.'}</small>`}</div>
+        : `<small class="muted">${o.status === '취소' ? '취소된 주문입니다.' : orderClosed && o.status === '접수' ? '주문이 마감되어 수정할 수 없어요.' : '담당자가 준비를 시작해 수정할 수 없어요.'}</small>`}</div>
     </div>`;
   }
 

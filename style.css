@@ -191,3 +191,14 @@ dialog .loading{position:fixed;inset:0;border-radius:0}
 @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-40px)}}
 @keyframes steam{0%,55%{opacity:0;transform:translateY(6px)}75%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.fill-cup .liquid{transform:translateY(60px)}}
+/* 주문 마감 */
+.closed-banner{text-align:center;margin:0 0 24px;padding:34px 20px;border-radius:var(--r-xl);background:linear-gradient(135deg,rgba(255,159,181,.25),rgba(255,207,112,.3));border:1px solid rgba(255,159,181,.45);box-shadow:var(--shadow);animation:pageIn .5s ease}
+.closed-emoji{font-size:48px;animation:float 3s ease-in-out infinite}
+.closed-banner h2{font-size:28px;font-weight:850;line-height:1.4;margin:8px 0}
+.closed-banner p{margin:0}
+body.closed .menu-bottom button,body.closed #cartBar{display:none!important}
+body.closed .grid{opacity:.55;filter:grayscale(.35)}
+.close-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(36,50,74,.12)}
+.closed-state{font-size:14px;font-weight:650;color:#0f7a63}
+.closed-state.is-closed{color:#c0264a}
+@media(max-width:520px){.closed-banner h2{font-size:22px}}
