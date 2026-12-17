@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>투썸 단체 주문 모으기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261217-5">
+<link rel="stylesheet" href="style.css?v=20261217-6">
 </head>
 <body>
 <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
@@ -86,12 +86,24 @@
 
 <button id="cartBar" class="cart-bar" hidden><span id="cartCount"></span><b id="cartTotal"></b><span>장바구니 보기 →</span></button>
 <dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon" aria-label="닫기">✕</button></div><div id="modalBody"></div></dialog>
-<div id="loading" class="loading" hidden role="status"><div class="spinner" aria-hidden="true">☕</div><p id="loadingText"></p></div>
+<div id="loading" class="loading" hidden role="status" aria-live="polite">
+  <svg class="fill-cup" viewBox="0 0 120 130" aria-hidden="true">
+    <defs><clipPath id="cupClip"><path d="M30 38h60l-7 72a8 8 0 0 1-8 7H45a8 8 0 0 1-8-7z"/></clipPath>
+      <linearGradient id="coffeeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99a6b"/><stop offset="1" stop-color="#6b3f24"/></linearGradient></defs>
+    <path class="steam s1" d="M48 28c-5-6 5-9 0-15"/><path class="steam s2" d="M60 28c-5-6 5-9 0-15"/><path class="steam s3" d="M72 28c-5-6 5-9 0-15"/>
+    <path d="M88 58h6a14 14 0 0 1 0 28h-9" fill="none" stroke="#dfe5f0" stroke-width="7"/>
+    <g clip-path="url(#cupClip)"><rect x="20" y="40" width="80" height="80" fill="#f4f7ff"/>
+      <g class="liquid"><path class="wave" d="M0 0q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0v90H0z" fill="url(#coffeeG)"/></g></g>
+    <path d="M30 38h60l-7 72a8 8 0 0 1-8 7H45a8 8 0 0 1-8-7z" fill="none" stroke="#c9d6f7" stroke-width="3"/>
+    <ellipse cx="60" cy="122" rx="40" ry="5" fill="#e6ebf5"/>
+  </svg>
+  <p id="loadingText"></p><small class="loading-sub">잠시만 기다려 주세요. 창을 닫거나 다시 누르지 마세요.</small>
+</div>
 <div id="toast" role="status" hidden></div>
-<script src="config.js?v=20261217-5"></script>
-<script src="art.js?v=20261217-5"></script>
-<script src="app.js?v=20261217-5"></script>
-<script src="admin-edit.js?v=20261217-5"></script>
-<script src="my-orders.js?v=20261217-5"></script>
+<script src="config.js?v=20261217-6"></script>
+<script src="art.js?v=20261217-6"></script>
+<script src="app.js?v=20261217-6"></script>
+<script src="admin-edit.js?v=20261217-6"></script>
+<script src="my-orders.js?v=20261217-6"></script>
 </body>
 </html>

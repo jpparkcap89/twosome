@@ -175,3 +175,19 @@ button.admin-link:hover{background:#fff}
 .find-mine input{width:100%}
 .mine-tip{font-size:13px;background:#eef3ff;border-radius:var(--r-sm);padding:9px 12px;color:var(--ink)}
 @media(max-width:520px){.head-actions .admin-link{font-size:12px;padding:6px 10px}}
+/* 저장 중: 커피가 차오르는 애니메이션 */
+.loading{z-index:1000;gap:6px}
+dialog .loading{position:fixed;inset:0;border-radius:0}
+.loading p{font-size:17px;font-weight:750;color:var(--ink);margin:6px 0 0}
+.loading-sub{font-size:13px;color:var(--muted)}
+.fill-cup{width:130px;height:140px;filter:drop-shadow(0 14px 24px rgba(67,89,146,.18))}
+.fill-cup .liquid{transform:translateY(118px)}
+.loading.fill .liquid{animation:fillUp 2.6s cubic-bezier(.4,0,.2,1) infinite}
+.fill-cup .wave{animation:wave 1.2s linear infinite}
+.steam{fill:none;stroke:#c7cfdd;stroke-width:3;stroke-linecap:round;opacity:0}
+.loading.fill .steam{animation:steam 2.6s ease-in-out infinite}
+.loading.fill .s2{animation-delay:.25s}.loading.fill .s3{animation-delay:.5s}
+@keyframes fillUp{0%{transform:translateY(118px)}75%{transform:translateY(46px)}100%{transform:translateY(46px)}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@keyframes steam{0%,55%{opacity:0;transform:translateY(6px)}75%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.fill-cup .liquid{transform:translateY(60px)}}
