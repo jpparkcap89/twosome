@@ -2,6 +2,18 @@
 // 메뉴 이름으로 어울리는 일러스트(SVG)를 그립니다. 시트에 image 주소가 있으면 그 그림을 우선 사용합니다.
 (function () {
   const COLORS = [
+    [/뱅쇼/, '#8e2443'],
+    [/흑임자/, '#4a4444'],
+    [/쑥/, '#86a35d'],
+    [/율무|미숫가루|식혜/, '#dcc49c'],
+    [/수정과|생강차/, '#a5552a'],
+    [/블루베리/, '#8a7be0'],
+    [/청포도/, '#b6e27a'],
+    [/딸기|스트로베리/, '#ff8fa3'],
+    [/피나콜라다|골든/, '#ffe08a'],
+    [/카모마일|크림 카라멜/, '#e7c27a'],
+    [/얼그레이|블랙티/, '#9b5a2e'],
+    [/자바칩/, '#6b4a3a'],
     [/에스프레소|롱블랙|아메리카노|콜드브루$|아샷추/, '#6b3f24'],
     [/모카|초콜릿|가토|브라우니|쇼콜라|초코/, '#5b3423'],
     [/카라멜/, '#c98a3d'],
@@ -25,7 +37,8 @@
   function kind(m) {
     const n = m.name;
     if (/에스프레소/.test(n)) return 'demitasse';
-    if (/빙수/.test(n)) return 'bingsu';
+    if (/빙수|눈꽃컵/.test(n)) return 'bingsu';
+    if (/모나카 \(/.test(n)) return 'bar';
     if (/소프트아이스크림/.test(n)) return 'cone';
     if (/아포가토/.test(n)) return 'affogato';
     if (/프라페|쉐이크/.test(n)) return 'frappe';

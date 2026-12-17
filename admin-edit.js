@@ -26,7 +26,7 @@
     const fields = [];
     if (m.hot || m.ice) fields.push(sel('온도', `${m.ice ? `<option value="ICE" ${i.temp === 'ICE' ? 'selected' : ''}>ICE</option>` : ''}${m.hot ? `<option value="HOT" ${i.temp === 'HOT' ? 'selected' : ''}>HOT</option>` : ''}`));
     if (m.size) fields.push(sel('사이즈', `<option value="regular">레귤러</option><option value="large" ${i.size === 'large' ? 'selected' : ''}>라지 (+600원)</option>`));
-    if (m.shot) fields.push(sel('샷 추가', [0, 1, 2].map(v => `<option value="${v}" ${i.shots === v ? 'selected' : ''}>${v ? v + '샷 (+' + money(v * 500) + ')' : '없음'}</option>`).join('')));
+    if (m.shot) fields.push(sel('샷 추가', [0, 1, 2].map(v => `<option value="${v}" ${i.shots === v ? 'selected' : ''}>${v ? v + '샷 (+' + money(v * 800) + ')' : '없음'}</option>`).join('')));
     if (m.decaf) fields.push(`<label>디카페인<select data-f="디카페인" data-n="${n}"><option value="">아니오</option><option value="1" ${i.decaf ? 'selected' : ''}>예 (+500원)</option></select></label>`);
     fields.push(`<label>수량<input type="number" min="1" max="99" value="${i.qty}" data-f="수량" data-n="${n}"></label>`);
     return `<div class="edit-line"><label>메뉴<select data-f="메뉴" data-n="${n}">${menuOptions(i.id)}</select></label>
