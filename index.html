@@ -17,7 +17,7 @@
 <main id="shop">
   <section class="hero">
     <div>
-      <span class="eyebrow">✨ 교직원 단체 주문</span>
+      <span class="eyebrow" id="heroEyebrow">✨ 교직원 단체 주문</span>
       <h1>먹고 싶은 메뉴를 고르면,<br><span class="grad">주문은 한 번에 모아요.</span></h1>
       <p>메뉴와 옵션을 담고 <strong>이름만 적어 접수</strong>하세요.<br>담당자가 모아서 매장에 한 번에 주문합니다.</p>
       <div class="steps"><span>① 메뉴 선택</span><span>② 옵션·수량</span><span>③ 이름 입력 후 접수</span></div>
@@ -30,8 +30,9 @@
     <label class="search"><span>메뉴 검색</span><input id="search" type="search" placeholder="예: 라떼, 케이크"></label>
   </section>
   <nav id="categories" aria-label="메뉴 분류"></nav>
+  <p id="catNote" class="stock-note" hidden></p>
   <div id="menus" class="grid"></div>
-  <p class="footnote">투썸플레이스 공식 서비스가 아닌 교직원 주문 취합용 페이지입니다. 결제와 매장 주문은 담당자가 따로 진행합니다.<br>메뉴·가격은 참고용이며 실제 매장과 다를 수 있습니다.</p>
+  <p class="footnote">투썸플레이스 공식 서비스가 아닌 교직원 주문 취합용 페이지입니다. 결제와 매장 주문은 담당자가 따로 진행합니다.<br>메뉴·가격은 참고용이며 실제 매장과 다를 수 있습니다.<br>🧃 음료(특히 생과일 주스)는 매장 재고에 따라 주문이 어려울 수 있으며, 이 경우 다른 메뉴로 임의 변경될 수 있습니다.</p>
 </main>
 
 <main id="admin" hidden>
@@ -43,7 +44,8 @@
   <section class="panel">
     <div class="toolbar">
       <label>주문 날짜<input id="orderDate" type="date"></label>
-      <label>주문명<input id="batchName" value="교직원 단체 주문" maxlength="80"></label>
+      <label>주문명 <small>(날짜별 저장 · 주문 화면에 표시)</small><input id="batchName" maxlength="80" placeholder="예: 12/19 오후 간식 주문"></label>
+      <button id="saveBatch" class="secondary">주문명 저장</button>
       <label id="authLabel" hidden>관리자 비밀번호<input id="adminToken" type="password" autocomplete="current-password"></label>
       <button id="refresh">주문 불러오기</button>
       <button id="seed" class="secondary">예시 주문 추가</button>
